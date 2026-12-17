@@ -1,0 +1,33 @@
+name: Publicar APK KING TV PREMIUM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar archivos
+        uses: actions/checkout@v4
+
+      - name: Comprobar APK
+        run: |
+          if [ ! -f "app-universal-debug.apk" ]; then
+            echo "No se encontró la APK"
+            exit 1
+          fi
+
+      - name: Crear publicación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create kingtv-2026-12-17-2 \
+            app-universal-debug.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target main \
+            --title "KING TV PREMIUM - APK" \
+            --notes "Descarga de KING TV PREMIUM para Android, Android TV y TV Box." \
+            --prerelease
